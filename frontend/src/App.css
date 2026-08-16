@@ -1,0 +1,1643 @@
+/* ==========================================================================
+   1. ROOT & RESET
+   ========================================================================== */
+
+   #root {
+    min-height: 100vh;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  button,
+  select {
+    font: inherit;
+  }
+
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+  }
+
+  /* ==========================================================================
+     2. SIDEBAR
+     ========================================================================== */
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 250px;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(10, 10, 12, 0.96);
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #d4a017;
+    color: #111;
+    font-size: 20px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .brand h2 {
+    margin: 0;
+    font-size: 17px;
+  }
+
+  .brand span {
+    display: block;
+    margin-top: 3px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    opacity: 0.45;
+    text-transform: uppercase;
+  }
+
+  .sidebar-nav {
+    margin-top: 55px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .nav-label,
+  .section-label,
+  .topbar-label {
+    margin: 0 0 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    opacity: 0.4;
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 11px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    opacity: 0.6;
+    transition: background 150ms ease, opacity 150ms ease, color 150ms ease;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    opacity: 1;
+  }
+
+  .nav-item.active {
+    background: rgba(212, 160, 23, 0.12);
+    color: #d4a017;
+    opacity: 1;
+  }
+
+  .nav-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 17px;
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+  }
+
+  .user-card,
+  .profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .user-card {
+    padding: 12px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .user-card strong,
+  .profile strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  .user-card span,
+  .profile span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.45;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #252525;
+    color: #d4a017;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .avatar.small {
+    width: 34px;
+    height: 34px;
+  }
+
+  /* ==========================================================================
+     3. MAIN CONTENT & TOPBAR
+     ========================================================================== */
+
+  .main-content {
+    width: calc(100% - 250px);
+    margin-left: 250px;
+    min-height: 100vh;
+    padding: 30px 42px 60px;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 42px;
+  }
+
+  .topbar-label {
+    margin-bottom: 5px;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 28px;
+    letter-spacing: -0.03em;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .icon-button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 11px;
+    color: inherit;
+    background: rgba(255, 255, 255, 0.035);
+    cursor: pointer;
+    transition: background 150ms ease;
+  }
+
+  .icon-button:hover {
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+.profile {
+  margin-left: 10px;
+}
+
+.auth-switch {
+  margin: 18px 0 0;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.75;
+}
+
+.auth-switch button,
+.text-button {
+  border: 0;
+  padding: 0;
+  color: #d4a017;
+  background: transparent;
+  cursor: pointer;
+}
+
+.symbol-search,
+.watchlist-panel,
+.settings-panel {
+  margin-bottom: 24px;
+}
+
+.symbol-search label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.symbol-search form,
+.inline-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.symbol-search input,
+.inline-form input {
+  min-width: 170px;
+  flex: 1;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.simple-list {
+  margin-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simple-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.simple-list-row strong,
+.simple-list-row span {
+  display: block;
+}
+
+.simple-list-row span,
+.empty-state,
+.settings-panel p:not(.section-label) {
+  margin-top: 4px;
+  opacity: 0.62;
+}
+
+.form-error {
+  margin: 12px 0;
+  color: #f87171;
+}
+
+.user-card {
+  width: 100%;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Authentication */
+.login-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top right, rgba(212, 160, 23, 0.18), transparent 38%),
+    #09090b;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  display: grid;
+  gap: 16px;
+  padding: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: #151515;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+.login-card h1,
+.login-card p { margin: 0; }
+.login-card > p:not(.dashboard-eyebrow):not(.auth-switch) { color: rgba(255, 255, 255, 0.62); }
+.login-card label { display: grid; gap: 7px; font-size: 13px; font-weight: 600; }
+.login-card input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.04);
+}
+.login-card input:focus { outline: 2px solid rgba(212, 160, 23, 0.5); border-color: #d4a017; }
+.login-card > button { min-height: 44px; border: 0; border-radius: 10px; color: #111; background: #d4a017; font-weight: 800; cursor: pointer; }
+.login-card > button:disabled { cursor: wait; opacity: 0.65; }
+.login-error { padding: 11px 12px; border-radius: 9px; color: #fecaca; background: rgba(239, 68, 68, 0.14); font-size: 13px; }
+.phone-input { display: grid; grid-template-columns: minmax(125px, .9fr) minmax(0, 1.4fr); gap: 8px; }
+.phone-input select { min-width: 0; padding: 12px 8px; border: 1px solid rgba(255,255,255,.13); border-radius: 10px; color: inherit; background: rgba(255,255,255,.04); }
+.oauth-divider { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; color: rgba(255,255,255,.45); font-size: 12px; }
+.oauth-divider::before, .oauth-divider::after { height: 1px; background: rgba(255,255,255,.11); content: ""; }
+.google-icon-button { justify-self: center; display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 1px solid rgba(255,255,255,.16); border-radius: 10px; background: rgba(255,255,255,.04); cursor: pointer; transition: border-color 150ms ease, background 150ms ease, transform 150ms ease; }
+.google-icon-button:hover { border-color: rgba(212,160,23,.75); background: rgba(255,255,255,.09); transform: translateY(-1px); }
+.google-icon-button svg { width: 20px; height: 20px; }
+
+/* Stable holdings layout */
+.investments-section { margin-top: 28px; }
+.investment-list { display: grid; gap: 12px; }
+.investment-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.6fr) repeat(4, minmax(90px, 1fr)) minmax(110px, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.investment-company { min-width: 0; }
+.investment-metric span, .investment-return span { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.5; }
+.investment-form { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; align-items: end; }
+.investment-form > div:last-child { grid-column: 1 / -1 !important; }
+
+/* Page-sized workspaces */
+.dashboard { width: min(1180px, 100%); }
+.dashboard-home { display: grid; gap: 24px; }
+.overview-grid, .workspace-grid, .calculator-grid { display: grid; gap: 16px; }
+.overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.overview-stat, .workspace-card, .activity-panel, .watchlist-panel, .settings-panel, .calculator-grid > div {
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.overview-stat { padding: 20px; }
+.overview-stat span, .overview-stat small { display: block; color: rgba(255, 255, 255, 0.58); }
+.overview-stat strong { display: block; margin: 9px 0 5px; font-size: clamp(22px, 2.4vw, 32px); }
+.workspace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workspace-card { display: grid; grid-template-columns: auto 1fr; gap: 14px; min-height: 140px; padding: 20px; color: inherit; text-align: left; cursor: pointer; transition: border-color 160ms ease, transform 160ms ease; }
+.workspace-card:hover { border-color: rgba(212, 160, 23, 0.65); transform: translateY(-2px); }
+.workspace-card > span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 10px; color: #111; background: #d4a017; font-size: 20px; }
+.workspace-card h3, .workspace-card p { margin: 0; }
+.workspace-card p { margin-top: 7px; color: rgba(255, 255, 255, 0.6); line-height: 1.45; }
+.workspace-card b { grid-column: 2; color: #d4a017; }
+.activity-panel, .watchlist-panel, .settings-panel { width: 100%; padding: clamp(20px, 3vw, 32px); }
+.activity-panel .inline-form, .watchlist-panel .inline-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 18px 0; }
+.activity-panel .inline-form input, .activity-panel .inline-form select, .watchlist-panel .inline-form input, .watchlist-panel .inline-form select, .picker-label select {
+  width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; color: inherit; background: #171717;
+}
+.picker-label { display: grid; gap: 7px; width: min(480px, 100%); margin: 14px 0; font-size: 13px; font-weight: 700; }
+.calculator-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.calculator-grid > div { display: grid; gap: 13px; padding: clamp(20px, 3vw, 30px); }
+.calculator-grid h3 { margin: 0; }
+.calculator-grid label { display: grid; gap: 6px; color: rgba(255,255,255,.67); font-size: 13px; }
+.calculator-grid input { width: 100%; padding: 11px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; color: inherit; background: #171717; }
+.calculator-grid strong { margin-top: 8px; font-size: 22px; }
+.calculator-grid span { color: rgba(255,255,255,.6); }
+
+/* AI analysis: scannable signal hierarchy instead of a text wall */
+.ai-dashboard { display: grid; gap: 18px; width: 100%; }
+.ai-header, .ai-overview, .ai-summary, .ai-panel, .probability-panel, .technical-section, .signals-panel {
+  border: 1px solid rgba(255,255,255,.09); border-radius: 16px; background: rgba(255,255,255,.03);
+}
+.ai-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: clamp(20px, 3vw, 32px); }
+.ai-header h1, .ai-header p { margin: 0; }
+.ai-header h1 { margin-top: 5px; font-size: clamp(24px, 3vw, 34px); }
+.ai-eyebrow, .ai-subtitle { color: rgba(255,255,255,.58); }
+.ai-subtitle { margin-top: 8px !important; }
+.ai-symbol { padding: 10px 13px; border-radius: 10px; color: #111; background: #d4a017; font-weight: 900; }
+.ai-overview { display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; }
+.stock-info, .prediction { padding: clamp(20px, 3vw, 30px); }
+.stock-info h2 { margin: 5px 0; font-size: 32px; }
+.stock-price { font-size: 28px; font-weight: 800; } .stock-price span { margin-left: 7px; font-size: 13px; color: rgba(255,255,255,.58); }
+.prediction { background: rgba(212,160,23,.08); } .prediction.buy { background: rgba(34,197,94,.12); } .prediction.sell { background: rgba(239,68,68,.12); }
+.prediction-value { margin: 8px 0; font-size: 30px; font-weight: 900; letter-spacing: .04em; }
+.confidence { margin: 0; color: rgba(255,255,255,.68); }
+.ai-summary { padding: 20px 24px; border-left: 3px solid #d4a017; } .ai-summary p { margin: 0; line-height: 1.65; color: rgba(255,255,255,.78); }
+.ai-grid, .signals-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.ai-panel, .technical-section, .signals-panel { padding: 22px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .panel-heading h3 { margin: 3px 0 0; text-transform: capitalize; }
+.panel-value { font-size: 22px; font-weight: 800; color: #d4a017; }
+.progress-track, .probability-bar { height: 8px; overflow: hidden; border-radius: 99px; background: rgba(255,255,255,.09); }
+.progress-track { margin-top: 18px; } .progress-fill, .probability-fill { height: 100%; border-radius: inherit; background: #d4a017; } .progress-fill.sentiment { background: #38bdf8; }
+.panel-description { margin: 10px 0 0; color: rgba(255,255,255,.55); font-size: 13px; }
+.probability-panel { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; padding: 22px; } .probability-panel h2 { margin: 4px 0 0; font-size: 30px; }
+.technical-section .section-title { margin-bottom: 18px; } .technical-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; } .technical-grid .metric { padding: 14px; border-radius: 10px; background: rgba(255,255,255,.04); } .technical-grid .metric span, .technical-grid .metric strong { display: block; } .technical-grid .metric span { font-size: 11px; color: rgba(255,255,255,.55); } .technical-grid .metric strong { margin-top: 5px; }
+.signals-panel h2 { margin: 5px 0 14px; } .signal { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.07); line-height: 1.45; } .signal-icon { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; border-radius: 50%; color: #111; background: #4ade80; font-size: 12px; font-weight: 900; } .risks .signal-icon { background: #f87171; }
+.ai-loading, .ai-error { padding: 48px 24px; text-align: center; border: 1px solid rgba(255,255,255,.1); border-radius: 16px; background: rgba(255,255,255,.03); }
+
+/* Account security */
+.settings-layout { display: grid; gap: 18px; } .settings-layout dl { display: grid; grid-template-columns: 150px 1fr; gap: 12px; margin: 18px 0 0; } .settings-layout dt { color: rgba(255,255,255,.55); } .settings-layout dd { margin: 0; overflow-wrap: anywhere; }
+.security-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; } .security-form input { min-width: 0; padding: 11px 12px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; color: inherit; background: #171717; } .success-message { color: #86efac; }
+
+@media (max-width: 760px) {
+  .overview-grid, .workspace-grid, .calculator-grid { grid-template-columns: 1fr; }
+  .activity-panel .inline-form, .watchlist-panel .inline-form { grid-template-columns: 1fr; }
+  .workspace-card { min-height: 120px; }
+  .ai-overview, .ai-grid, .signals-grid, .technical-grid, .probability-panel, .security-form { grid-template-columns: 1fr; }
+  .settings-layout dl { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (max-width: 900px) {
+  .investment-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .investment-company { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+  .login-card { padding: 28px 22px; }
+  .investment-form { grid-template-columns: 1fr !important; }
+  .investment-form > div { grid-column: 1 !important; }
+  .main-content { width: 100%; margin-left: 0; padding: 22px 16px 40px; }
+  .sidebar { position: static; width: 100%; min-height: auto; }
+  .app-shell { display: block; }
+}
+
+  /* ==========================================================================
+     4. SHARED WRAPPERS & WELCOME
+     ========================================================================== */
+
+  .dashboard,
+  .dashboard-container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+  }
+
+  .welcome {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 25px;
+  }
+
+  .welcome h2 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: -0.03em;
+  }
+
+  .welcome p:not(.section-label) {
+    margin: 8px 0 0;
+    max-width: 620px;
+    opacity: 0.5;
+  }
+
+  /* ==========================================================================
+     5. BUTTONS
+     ========================================================================== */
+
+  .primary-button,
+  .secondary-button,
+  .text-button {
+    border: 0;
+    cursor: pointer;
+    font-weight: 700;
+    transition: filter 150ms ease, opacity 150ms ease;
+  }
+
+  .primary-button {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #d4a017;
+    color: #111;
+  }
+
+  .primary-button:hover {
+    filter: brightness(1.1);
+  }
+
+  .secondary-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 11px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: inherit;
+  }
+
+  .text-button {
+    background: none;
+    color: #d4a017;
+  }
+
+  /* ==========================================================================
+     6. STATS & METRICS
+     ========================================================================== */
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+  }
+
+  .stat-card {
+    padding: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .stat-card span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.5;
+  }
+
+  .stat-card strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 25px;
+  }
+
+  .stat-card small {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    opacity: 0.4;
+  }
+
+  .positive {
+    color: #22c55e !important;
+  }
+
+  .negative {
+    color: #ef4444 !important;
+  }
+
+  /* ==========================================================================
+     7. DASHBOARD GRID & PANELS
+     ========================================================================== */
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .dashboard-panel,
+  .portfolio-stat,
+  .investments-section {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .performance-panel {
+    min-height: 370px;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 23px 24px;
+  }
+
+  .panel-header h2 {
+    margin: 0;
+    font-size: 19px;
+  }
+
+  .panel-header select {
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background: #151515;
+    color: inherit;
+    outline: none;
+  }
+
+  /* Chart */
+  .chart-placeholder {
+    position: relative;
+    height: 270px;
+    margin: 0 24px 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .chart-line {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 55px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 9px;
+    opacity: 0.3;
+  }
+
+  .chart-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    opacity: 0.3;
+  }
+
+  .chart-message div {
+    font-size: 35px;
+  }
+
+  .chart-message strong {
+    margin-top: 10px;
+  }
+
+  .chart-message span {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+
+  /* AI Insight */
+  .ai-insight {
+    padding: 0 24px 24px;
+  }
+
+  .stock-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stock-heading strong {
+    display: block;
+    font-size: 22px;
+  }
+
+  .stock-heading span:not(.hold-badge) {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    opacity: 0.45;
+  }
+
+  .hold-badge,
+  .ai-badge {
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: rgba(234, 179, 8, 0.13);
+    color: #eab308;
+    font-size: 10px;
+    font-weight: 800;
+  }
+
+  .ai-probability {
+    margin-top: 28px;
+  }
+
+  .ai-probability strong {
+    display: block;
+    font-size: 34px;
+  }
+
+  .ai-probability span {
+    font-size: 11px;
+    opacity: 0.4;
+  }
+
+  .ai-insight > p {
+    margin-top: 20px;
+    line-height: 1.6;
+    font-size: 13px;
+    opacity: 0.6;
+  }
+
+  /* ==========================================================================
+     8. PORTFOLIO & INVESTMENTS
+     ========================================================================== */
+
+  .portfolio-dashboard {
+    width: 100%;
+  }
+
+  .portfolio-header {
+    margin-bottom: 24px;
+  }
+
+  .portfolio-header h1 {
+    margin: 0;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+  }
+
+  .portfolio-subtitle {
+    margin: 6px 0 0;
+    opacity: 0.55;
+  }
+
+  .portfolio-name {
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  .portfolio-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .portfolio-stat {
+    padding: 28px;
+    border-radius: 20px;
+  }
+
+  .portfolio-stat h2 {
+    margin: 8px 0;
+    font-size: 30px;
+  }
+
+  .portfolio-stat span {
+    font-size: 13px;
+    opacity: 0.5;
+  }
+
+  .portfolio-stat.profit h2 {
+    color: #22c55e;
+  }
+
+  .investments-section {
+    margin-top: 20px;
+    padding: 28px;
+    border-radius: 20px;
+  }
+
+  .investments-section h2,
+  .section-title h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .investment-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .investment-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(5, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 180ms ease, transform 180ms ease;
+  }
+
+  .investment-row:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-1px);
+  }
+
+  .investment-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .investment-symbol,
+  .asset-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(212, 160, 23, 0.12);
+    color: #d4a017;
+    font-weight: 800;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .investment-company h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .investment-company span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.5;
+  }
+
+  .investment-metric span,
+  .investment-return span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    text-transform: uppercase;
+  }
+
+  .investment-metric strong,
+  .investment-return strong {
+    font-size: 14px;
+    display: block;
+  }
+
+  .investment-return small {
+    display: block;
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+
+  .investment-return.positive strong,
+  .investment-return.positive span {
+    color: #22c55e;
+  }
+
+  .investment-return.negative strong,
+  .investment-return.negative span {
+    color: #ef4444;
+  }
+
+  /* ==========================================================================
+     9. COMING SOON / EMPTY STATES
+     ========================================================================== */
+
+  .coming-soon {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .coming-soon > div {
+    max-width: 450px;
+  }
+
+  .coming-icon {
+    display: inline-flex;
+    width: 65px;
+    height: 65px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    border-radius: 18px;
+    background: rgba(212, 160, 23, 0.1);
+    color: #d4a017;
+    font-size: 28px;
+  }
+
+  .coming-soon h2 {
+    margin: 0;
+    font-size: 35px;
+  }
+
+  .coming-soon p:not(.section-label) {
+    margin: 12px 0 25px;
+    line-height: 1.6;
+    opacity: 0.5;
+  }
+
+  .investment-message {
+    padding: 30px;
+    text-align: center;
+    opacity: 0.65;
+  }
+
+  .investment-message button {
+    margin-top: 12px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #ef4444;
+    color: #fff;
+  }
+
+  .dashboard-container {
+    width: min(1200px, 100%);
+    margin: 0 auto;
+  }
+
+  .investments-section {
+    margin-top: 20px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.035);
+    border-radius: 20px;
+  }
+
+  .investments-section h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+
+  .investment-list {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .investment-row {
+    display: grid;
+    grid-template-columns: 2fr repeat(5, 1fr);
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.035);
+  }
+
+  .investment-company {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .investment-symbol {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(212,160,23,0.12);
+    font-weight: 800;
+  }
+
+  .investment-company h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  .investment-company span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    opacity: 0.5;
+  }
+
+  .investment-metric span,
+  .investment-return span {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+  }
+
+  .investment-metric strong {
+    font-size: 14px;
+  }
+
+  .investment-return strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  .investment-return small {
+    display: block;
+    margin-top: 3px;
+    opacity: 0.7;
+  }
+
+  .investment-return.positive {
+    color: #22c55e;
+  }
+
+  .investment-return.negative {
+    color: #ef4444;
+  }
+
+  /* INVESTMENT HEADER */
+
+.investment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.add-investment-button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #d4a017;
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+.add-investment-button:hover {
+  transform: translateY(-1px);
+}
+
+/* INVESTMENT FORM */
+
+.investment-form {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.035);
+  border-radius: 18px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-field label {
+  font-size: 12px;
+  opacity: 0.55;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.form-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  color: inherit;
+  outline: none;
+}
+
+.form-field input:focus {
+  border-color: #d4a017;
+}
+
+.submit-investment {
+  grid-column: 1 / -1;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #d4a017;
+  color: #111;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.submit-investment:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.investment-error {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(239,68,68,0.1);
+  color: #ef4444;
+}
+
+.empty-investments {
+  margin-top: 20px;
+  padding: 30px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+@media (max-width: 800px) {
+  .investment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .investment-header {
+    align-items: flex-start;
+  }
+}
+  /* PORTFOLIO CHART */
+
+.portfolio-chart-section {
+  margin-top: 20px;
+  padding: 28px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.035);
+  border-radius: 20px;
+}
+
+.portfolio-chart-section .section-title {
+  margin-bottom: 10px;
+}
+
+.portfolio-chart-section h2 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.portfolio-chart {
+  width: 100%;
+  margin-top: 20px;
+}
+
+  @media (max-width: 900px) {
+    .investment-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ==========================================================================
+     10. MEDIA QUERIES & RESPONSIVENESS
+     ========================================================================== */
+
+  @media (max-width: 1000px) {
+    .sidebar {
+      width: 210px;
+    }
+
+    .main-content {
+      width: calc(100% - 210px);
+      margin-left: 210px;
+      padding: 25px;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .investment-row {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .investment-metric:nth-child(4),
+    .investment-metric:nth-child(5) {
+      display: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .portfolio-stats {
+      grid-template-columns: 1fr;
+    }
+  }
+
+@media (max-width: 700px) {
+    .sidebar {
+      display: none;
+}
+
+/* Two-factor modal used by sign-in and sensitive account changes. */
+.otp-backdrop { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(4,4,6,.62); backdrop-filter: blur(10px); }
+.otp-modal { position: relative; width: min(100%, 440px); padding: 32px; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: #161616; box-shadow: 0 24px 70px rgba(0,0,0,.55); }
+.otp-modal form, .otp-modal > div { display: grid; gap: 16px; }
+.otp-modal h2, .otp-modal p { margin: 0; }
+.otp-modal > form > p:not(.dashboard-eyebrow), .otp-modal > div > p:not(.dashboard-eyebrow) { color: rgba(255,255,255,.65); line-height: 1.5; }
+.otp-modal label { display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+.otp-modal input { width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; color: inherit; background: rgba(255,255,255,.04); }
+.otp-modal input:focus { outline: 2px solid rgba(212,160,23,.45); border-color: #d4a017; }
+.modal-close { position: absolute; top: 12px; right: 12px; display: grid; width: 32px; height: 32px; place-items: center; border: 0; border-radius: 8px; color: inherit; background: rgba(255,255,255,.07); cursor: pointer; font-size: 22px; }
+.method-actions, .settings-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.method-actions button[disabled] { cursor: not-allowed; opacity: .5; }
+@media (max-width: 480px) { .otp-modal { padding: 28px 20px; } }
+
+    .main-content {
+      width: 100%;
+      margin-left: 0;
+      padding: 20px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .welcome {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .investment-row {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .investment-company {
+      grid-column: 1 / -1;
+    }
+
+    .investment-return {
+      text-align: left;
+    }
+
+    .profile {
+      display: none;
+    }
+  }
+
+  /* ==========================================================================
+   AUTHENTICATION
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(212, 160, 23, 0.08),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(212, 160, 23, 0.05),
+      transparent 35%
+    ),
+    #09090b;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+  background: rgba(17, 17, 20, 0.96);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(18px);
+}
+
+/* --------------------------------------------------------------------------
+   BRAND
+   -------------------------------------------------------------------------- */
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+
+  color: #d4a017;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+
+.auth-brand::before {
+  content: "◆";
+  margin-right: 10px;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   HEADINGS
+   -------------------------------------------------------------------------- */
+
+.auth-card h1 {
+  margin: 0;
+  color: #f5f5f5;
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.auth-card h2 {
+  margin: 0 0 12px;
+  color: #d4a017;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.auth-card > p,
+.auth-card form > p,
+.auth-modal p {
+  margin: 10px 0 26px;
+  color: rgba(245, 245, 245, 0.58);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.auth-card strong,
+.auth-modal strong {
+  display: block;
+  margin: -12px 0 22px;
+  color: #f5f5f5;
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   FORMS
+   -------------------------------------------------------------------------- */
+
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.auth-card label,
+.auth-modal label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  color: rgba(245, 245, 245, 0.82);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.auth-card input,
+.auth-modal input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: none;
+
+  background: #111114;
+  color: #f5f5f5;
+
+  font-size: 14px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.auth-card input::placeholder,
+.auth-modal input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.auth-card input:hover,
+.auth-modal input:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.auth-card input:focus,
+.auth-modal input:focus {
+  border-color: rgba(212, 160, 23, 0.7);
+  background: #141417;
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   HELPER TEXT
+   -------------------------------------------------------------------------- */
+
+.auth-card small {
+  display: block;
+  margin-top: -2px;
+  color: rgba(245, 245, 245, 0.38);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   PRIMARY BUTTON
+   -------------------------------------------------------------------------- */
+
+.auth-card button:not(.text-button):not(.modal-close),
+.auth-modal button:not(.text-button):not(.modal-close) {
+  width: 100%;
+  min-height: 48px;
+
+  border: 0;
+  border-radius: 10px;
+
+  background: #d4a017;
+  color: #111;
+
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.auth-card button:not(.text-button):not(.modal-close):hover,
+.auth-modal button:not(.text-button):not(.modal-close):hover {
+  background: #e2b12a;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(212, 160, 23, 0.18);
+}
+
+.auth-card button:not(.text-button):not(.modal-close):active,
+.auth-modal button:not(.text-button):not(.modal-close):active {
+  transform: translateY(0);
+}
+
+.auth-card button:disabled,
+.auth-modal button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   DIVIDER
+   -------------------------------------------------------------------------- */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin: 2px 0;
+
+  color: rgba(255, 255, 255, 0.28);
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+   GOOGLE BUTTON
+   -------------------------------------------------------------------------- */
+
+.google-icon-button {
+  width: 44px !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #f5f5f5 !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+}
+
+.google-icon-button:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   TEXT BUTTON
+   -------------------------------------------------------------------------- */
+
+.text-button {
+  width: 100%;
+  padding: 4px 0;
+
+  border: 0;
+  background: transparent;
+
+  color: #d4a017;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+  text-align: center;
+}
+
+.text-button:hover {
+  color: #e2b12a;
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   ERRORS
+   -------------------------------------------------------------------------- */
+
+.auth-error {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid rgba(220, 80, 80, 0.25);
+  border-radius: 9px;
+
+  background: rgba(180, 50, 50, 0.08);
+  color: #f08b8b;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   AUTH MODAL / SECONDARY AUTH STATE
+   -------------------------------------------------------------------------- */
+
+.auth-modal {
+  position: relative;
+  width: 100%;
+  padding: 4px 0;
+}
+
+.auth-modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.auth-modal .modal-close {
+  position: absolute;
+  top: -10px;
+  right: -4px;
+
+  width: 32px;
+  height: 32px;
+  min-height: 32px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 20px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.auth-modal .modal-close:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   OTP INPUT
+   -------------------------------------------------------------------------- */
+
+.auth-modal input[inputmode="numeric"] {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  .auth-page {
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    padding: 30px 22px;
+    border-radius: 15px;
+  }
+
+  .auth-card h1 {
+    font-size: 26px;
+  }
+
+  .auth-brand {
+    margin-bottom: 26px;
+  }
+}

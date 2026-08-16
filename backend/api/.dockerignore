@@ -1,0 +1,10 @@
+.env
+.venv
+.pytest_cache
+__pycache__
+*.py[cod]
+logs
+*.log
+feature_importance.png
+app/ml/sentiment/cache_data
+app/ml/experiments
